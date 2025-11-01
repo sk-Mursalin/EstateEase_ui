@@ -1,16 +1,14 @@
-const path = require('path')
+const path = require('path');
 
 const buildEslintCommand = (filenames) =>
-    `eslint --fix ${filenames
-        .map((f) => `"${path.relative(process.cwd(), f)}"`)
-        .join(' ')}`
+  `eslint --fix ${filenames
+    .map((f) => `"${path.relative(process.cwd(), f)}"`)
+    .join(' ')}`;
 
-const buildPritterCommand = (filenames) => {
-    `prettier --write ${filenames.join(" ")}`
-}
+const buildPrettierCommand = (filenames) =>
+  `prettier --write ${filenames.map((f) => `"${f}"`).join(' ')}`;
 
 module.exports = {
-    '*.{js,jsx,ts,tsx}': [buildEslintCommand, buildPritterCommand],
-    '*.{css,html,md,json}': [buildPritterCommand],
-
-}
+  '*.{js,jsx,ts,tsx}': [buildEslintCommand, buildPrettierCommand],
+  '*.{css,html,md,json}': [buildPrettierCommand],
+};
